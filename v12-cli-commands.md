@@ -188,20 +188,14 @@ Force Disable of local MTA :
 
 ### Enhance Appcd CLI Tool :
 
-This CLI tool from Enhance you can use –help to find more info about it :
-
-appcd-cli --help
+man/help
+`appcd-cli --help`
 
 List & View Main Running Processes:
+`appcd-cli list-processes`
 
-Display a list of currently running processes on the server, specifically those managed by the Enhance system. It provides details such as the process ID (PID), executable path, and user ID (UID) for each process. This command is useful for monitoring and managing system processes, allowing administrators to quickly identify running services, their associated files, and any potential issues related to server resource usage.
+Reset LiteSpeed Webserver configs:
+`appcd-cli reset-webserver-config`
 
-appcd-cli list-processes
-
-Reset LiteSpeed Webserver configs :
-
-appcd-cli reset-webserver-config
-
-Display Current Installed version :
-
-appcd-cli version
+Display Current Installed version:
+`appcd-cli version`
