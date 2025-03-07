@@ -216,8 +216,6 @@ appcd-cli --help
 
 List & View Main Running Processes:
 
-Display a list of currently running processes on the server, specifically those managed by the Enhance system. It provides details such as the process ID (PID), executable path, and user ID (UID) for each process. This command is useful for monitoring and managing system processes, allowing administrators to quickly identify running services, their associated files, and any potential issues related to server resource usage.
-
 appcd-cli list-processes
 
 Reset LiteSpeed Webserver configs :
@@ -227,7 +225,3 @@ appcd-cli reset-webserver-config
 Display Current Installed version :
 
 appcd-cli version
-
-These commands form the backbone of daily operations on an Enhance server. By familiarizing yourself with these commands, you can ensure smooth operation, quickly address issues, and maintain the security and performance of your server.
-
-If you have any other useful commands that you regularly use to manage your Enhance server and aren’t listed here, we’d love to hear from you! Share your tips and tricks in the comments below to help others optimize their server management routines. Together, we can build a more comprehensive resource for the Enhance community.
