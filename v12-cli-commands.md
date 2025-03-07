@@ -153,7 +153,7 @@ List all Usernames for all accounts on the Enhance Server:
 `mysql -u db_username -p database_name < your_backup.sql`
 
 ### Disk usage
-~du --exclude='/var/container_tmp/*' --exclude='/var/lib/docker/*' --exclude='/var/local/enhance/*' --exclude='/proc' --exclude='/sys' -h / 2>/dev/null | awk '$1 ~ /[0-9]G/'`
+`du --exclude='/var/container_tmp/*' --exclude='/var/lib/docker/*' --exclude='/var/local/enhance/*' --exclude='/proc' --exclude='/sys' -h / 2>/dev/null | awk '$1 ~ /[0-9]G/'`
 
 or
 
