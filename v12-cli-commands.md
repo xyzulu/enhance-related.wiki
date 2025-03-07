@@ -96,7 +96,7 @@ View Most Active IPs in the webserver logs:
 ### Edit Cronjob for a particular user:
 `crontab -e -u username`
 
-## Restarting Services:
+### Restarting Services:
 Apache:
 start
 `systemctl start apache2.service`
@@ -120,7 +120,7 @@ Restart ORCHD:
 `systemctl restart orchd.service`
 
 
-## Reinstalling Default UFW Rules:
+### Reinstalling Default UFW Rules:
 
 On each server run:
 `apt install --reinstall appcd`
