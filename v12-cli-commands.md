@@ -132,137 +132,61 @@ Then, on the control panel server:
 Cancel failed cPanel or are still pending:
 `sudo -u postgres psql orchd`
 
-Cancel Hanged Pending Restores :
+### Backups
+Cancel Pending Restores:
+`sudo -u postgres psql orchd` and then `update restores set finished_at = now() where finished_at is null;`
 
-First run this :
+### Ubuntu Updates
+`apt update && sudo apt -y upgrade`
 
-v12+:
+### Enhance cli tools:
+Change Web server Type from the CLI on any server
 
-sudo -u postgres psql orchd
+On the server you wish to change the webserver type, run: `appcd-cli change-webserver apache`
 
-v11:
+### Other handy cli tips
+List all Usernames for all accounts on the Enhance Server: 
+`cat /etc/passwd | grep /var/www`
 
-docker exec -it orchd-postgres psql -U enhance
+### Import databases via Command Line on Enhance:
+`sudo su - username` (replace username with the correct Linux username and then:
+`mysql -u db_username -p database_name < your_backup.sql`
 
-Then This :
-
-update restores set finished_at = now() where finished_at is null;
-
-Apply Latest Ubuntu Updates :
-
-apt update && sudo apt -y upgrade
-
-Change Web server Type from the CLI on Main Control Panel :
-
-On the main control panel :
-
-appcd-cli change-webserver apache
-
-Tip : you can replace apache with the server type you want , possible values: apache, dummy-web-server, lite-speed, open-lite-speed, nginx
-
-List all Usernames for all accounts on the Enhance Server :
-
-cat /etc/passwd | grep /var/www
-
-Import Big DB via Command Line on Enhance:
-
-su - username
-
-mysql -u db_username -p database_name < your_backup.sql
-
-Clear Unused Docker Images to save space (v11 only):
-
-docker image prune -a
-
-This will clear from 1 GB to 5GB or more.
-
-Tip: If you are on v12 and not using Docker, you can save space by running these commands:
-docker stop bkupd bkupfilerd
-
-systemctl disable docker
-
-apt-get remove docker-ce
-
-rm -rf /var/lib/docker
-
-Diagnose Enhance Server Disk Usage:
-du --exclude='/var/container_tmp/*' --exclude='/var/lib/docker/*' --exclude='/var/local/enhance/*' --exclude='/proc' --exclude='/sys' -h / 2>/dev/null | awk '$1 ~ /[0-9]G/'
+### Disk usage
+~du --exclude='/var/container_tmp/*' --exclude='/var/lib/docker/*' --exclude='/var/local/enhance/*' --exclude='/proc' --exclude='/sys' -h / 2>/dev/null | awk '$1 ~ /[0-9]G/'`
 
 or
 
-du --max-depth=3 --exclude=/var/lib/docker/overlay2 --exclude=/var/local/enhance/containers --exclude=/proc --exclude=/sys -h /
+`du --max-depth=3 --exclude=/var/lib/docker/overlay2 --exclude=/var/local/enhance/containers --exclude=/proc --exclude=/sys -h /`
 
-And you can also run :
+And/or:
+`du --max-depth=2 --exclude=/var/local/enhance/containers /var/local/enhance -h`
 
-du --max-depth=2 --exclude=/var/local/enhance/containers /var/local/enhance -h
-
-To find the accounts with the largest size, use:
-
-du -sh /var/www/* | sort -rh
+Sort by owner/user:
+`du -sh /var/www/* | sort -rh`
 
 To find only the top 10 accounts by size, use:
-
-du -sh /var/www/* | sort -rh | head -n 10
+`du -sh /var/www/* | sort -rh | head -n 10`
 
 Find leftover .sql backup files :
-
-find /*/*/*/.mysql_backup_enhance -type f -exec du -h {} \; -print
+`find /*/*/*/.mysql_backup_enhance -type f -exec du -h {} \; -print`
 
 Search in Backups on Enhance Backup Server:
+`grep target_db_name /backups/*/current/home/public_html/wp-config.php`
+`grep account_username /backups/*/current/home/.my.cnf`
 
-v12+:
 
-grep target_db_name /backups/*/current/home/public_html/wp-config.php
-
-v11:
-
-grep target_db_name /backups/*/backup-subvolume/home/public_html/wp-config.php
-
-or
-
-v12+:
-
-grep account_username /backups/*/current/home/.my.cnf
-
-v11:
-
-grep account_username /backups/*/backup-subvolume/home/.my.cnf
-
-Search and Delete Snapshots on Enhance Backup Server :
-
-# Search for Snapshots :
-
-btrfs subvolume list /backups/ | grep 'website_id_here'
-
-# Delete Snapshots with IDs:
-
-btrfs subvolume delete --subvolid=id_from_list_command /backups/
-
+### Clean ups
 Empty all syslog files
-
-find /var/log/ -type f -name "syslog*" ! -name "*.gz" -exec truncate -s 0 {} \;
+`find /var/log/ -type f -name "syslog*" ! -name "*.gz" -exec truncate -s 0 {} \;`
 
 To clear the Main CP logs
-
-v12+:
-
-sudo -u postgres psql orchd
-
-v11:
-
-docker exec -it orchd-postgres psql -U enhance
-
-then
-
-delete from activities;
+`sudo -u postgres psql orchd`
 
 Force Disable of local MTA :
+`systemctl stop postfix` and then `systemctl disable postfix`
 
-systemctl stop postfix
-
-systemctl disable postfix
-
-Enhance Appcd CLI Tool :
+### Enhance Appcd CLI Tool :
 
 This CLI tool from Enhance you can use –help to find more info about it :
 
