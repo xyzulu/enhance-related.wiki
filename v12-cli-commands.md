@@ -63,179 +63,74 @@ View the last 100 logs:
 
 ### Tail All Web Server Logs for all accounts :
 
-tail -f /var/local/enhance/webserver_logs/*.log
+`tail -f /var/local/enhance/webserver_logs/*.log`
 
-Tail Web Server Logs for one website :
+Tail Web Server Logs for one website:
+`tail -f /var/local/enhance/webserver_logs/{uuid}.log`
+^ Replace {uuid} above with the website ID. You can find this via the UI or via cli
 
-tail -f /var/local/enhance/webserver_logs/{uuid}.log
+### Tail Mysql Logs:
+View logs for mysql service:
+`journalctl -u mysql.service`
 
-Tip: Replace {uuid} with the website ID which is visible in your browser’s address bar when managing the website.
+View logs in real-time:
+`journalctl -u mysql.service -f`
 
-Tail Mysql Logs:
+View logs for the last hour:
+`journalctl -u mysql.service --since "1 hour ago"`
 
-# View logs for mysql service:
+View the last 100 logs:
+`journalctl -u mysql.service -n 100`
 
-journalctl -u mysql.service
+### Tail System Logs or Restart syslog service:
+View the syslog:
+`tail -f /var/log/syslog`
 
-# View logs in real-time:
+Restart the syslog service:
+`systemctl restart syslog.service`
 
-journalctl -u mysql.service -f
+### Search for IP addresses:
+View Most Active IPs in the webserver logs:
+`tail -n 500 /var/local/enhance/webserver_logs/*.log | grep -E '"[^"]*" "[^"]*" "[A-Z]+ [^"]*" "[^"]*" "[^"]*" "[^"]*" "[^"]*" "[^"]*"' | awk '{print $1}' | sort | uniq -c | sort -nr`
 
-# View logs for the last hour:
+### Edit Cronjob for a particular user:
+`crontab -e -u username`
 
-journalctl -u mysql.service --since "1 hour ago"
+## Restarting Services:
+Apache:
+start
+`systemctl start apache2.service`
+stop
+`systemctl stop apache2.service`
+restart
+`systemctl restart apache2.service`
 
-# View the last 100 logs:
-
-journalctl -u mysql.service -n 100
-
-
-Tail Docker Container Logs (v11 only):
-
-tail -f /var/lib/docker/containers/*/*.log
-
-Tail System Logs or Restart syslog service:
-
-tail -f /var/log/syslog
-
-systemctl restart syslog.service
-
-View Most Active IPs:
-
-tail -n 500 /var/local/enhance/webserver_logs/*.log | grep -E '"[^"]*" "[^"]*" "[A-Z]+ [^"]*" "[^"]*" "[^"]*" "[^"]*" "[^"]*" "[^"]*"' | awk '{print $1}' | sort | uniq -c | sort -nr
-
-Edit Cronjob for Users:
-
-crontab -e -u username
-
-Container Management (v11 only)
-Entering a Container:
-
-docker exec -it apache bash
-
-docker exec -it openlitespeed bash
-
-docker exec -it litespeed bash
-
-docker exec -it nginx bash
-
-To exit, simply type:
-
-exit
-
-Restarting Apache Service in Enhance:
-
-v11:
-
-docker exec apache apachectl -k stop
-
-docker exec apache apachectl -k start
-
-docker exec apache apachectl -k restart
-
-v12+:
-
-systemctl start apache2.service
-
-systemctl stop apache2.service
-
-systemctl restart apache2.service
-
-Graceful Restart of Apache (v11 only):
-
-docker exec apache apachectl -k graceful
-
-Restart / Stop / Start Litespeed & Openlitespeed Server:
-
-v12+:
-
-/usr/local/lsws/bin/lswsctrl stop
-
-/usr/local/lsws/bin/lswsctrl start
-
-/usr/local/lsws/bin/lswsctrl restart
-
-v11:
-
-# OLS
-
-docker exec openlitespeed /usr/local/lsws/bin/lswsctrl stop
-
-docker exec openlitespeed /usr/local/lsws/bin/lswsctrl start
-
-docker exec openlitespeed /usr/local/lsws/bin/lswsctrl restart
-
-# Litespeed
-
-docker exec litespeed /usr/local/lsws/bin/lswsctrl stop
-
-docker exec litespeed /usr/local/lsws/bin/lswsctrl start
-
-docker exec litespeed /usr/local/lsws/bin/lswsctrl restart
+### Litespeed & Openlitespeed Server:
+Start: 
+`/usr/local/lsws/bin/lswsctrl start`
+Stop
+`/usr/local/lsws/bin/lswsctrl stop`
+Restart
+`/usr/local/lsws/bin/lswsctrl restart`
 
 Restart Mariadb or Mysql :
+`systemctl restart mysql.service`
 
-v12+:
+Restart ORCHD:
+`systemctl restart orchd.service`
 
-systemctl restart mysql.service
 
-v11:# Mysql
+## Reinstalling Default UFW Rules:
 
-docker stop mysql
-
-docker start mysql
-
-# Mariadb
-
-docker stop mariadb
-
-docker start mariadb
-
-Restart Enhance orchd:
-
-v12+:
-
-systemctl restart orchd.service
-
-v11:
-
-docker restart orchd
-
-Reinstalling Default UFW Rules:
-
-On each server run this :
-
-apt install --reinstall appcd
+On each server run:
+`apt install --reinstall appcd`
 
 Then, on the control panel server:
+`systemctl restart orchd.service`
 
-v12+:
-
-systemctl restart orchd.service
-
-v11:
-
-docker restart orchd
-
-Listing All Containers and Checking Status (v11 only):
-
-docker ps -a
-
-Cancel cPanel imports that failed and are still pending:
-
-Run this command :
-
-v12+:
-
-sudo -u postgres psql orchd
-
-v11:
-
-docker exec -it orchd-postgres psql -U enhance
-
-Then run this command :
-
- update import_migrations set status = 'failed' where status = 'queued';
+### cPanel imports
+Cancel failed cPanel or are still pending:
+`sudo -u postgres psql orchd`
 
 Cancel Hanged Pending Restores :
 
@@ -386,7 +281,3 @@ appcd-cli reset-webserver-config
 Display Current Installed version :
 
 appcd-cli version
-
-These commands form the backbone of daily operations on an Enhance server. By familiarizing yourself with these commands, you can ensure smooth operation, quickly address issues, and maintain the security and performance of your server.
-
-If you have any other useful commands that you regularly use to manage your Enhance server and aren’t listed here, we’d love to hear from you! Share your tips and tricks in the comments below to help others optimize their server management routines. Together, we can build a more comprehensive resource for the Enhance community.
