@@ -41,187 +41,89 @@ To exit, simply type:
 `exit`
 
 ### Restarting Apache Service in Enhance:
-docker exec apache apachectl -k stop
+`docker exec apache apachectl -k stop`
 
-docker exec apache apachectl -k start
+` docker exec apache apachectl -k start`
 
-docker exec apache apachectl -k restart
-
-
-Graceful Restart of Apache (v11 only):
-
-docker exec apache apachectl -k graceful
+`docker exec apache apachectl -k restart`
 
 
-v11:
+Graceful Restart of Apache:
+`docker exec apache apachectl -k graceful`
 
-# OLS
+### OLS restarting
 
-docker exec openlitespeed /usr/local/lsws/bin/lswsctrl stop
+`docker exec openlitespeed /usr/local/lsws/bin/lswsctrl stop`
 
-docker exec openlitespeed /usr/local/lsws/bin/lswsctrl start
+`docker exec openlitespeed /usr/local/lsws/bin/lswsctrl start`
 
-docker exec openlitespeed /usr/local/lsws/bin/lswsctrl restart
+`docker exec openlitespeed /usr/local/lsws/bin/lswsctrl restart`
 
 # Litespeed
 
-docker exec litespeed /usr/local/lsws/bin/lswsctrl stop
+`docker exec litespeed /usr/local/lsws/bin/lswsctrl stop`
 
-docker exec litespeed /usr/local/lsws/bin/lswsctrl start
+`docker exec litespeed /usr/local/lsws/bin/lswsctrl start`
 
-docker exec litespeed /usr/local/lsws/bin/lswsctrl restart
-
-
-v11:# Mysql
-
-docker stop mysql
-
-docker start mysql
-
-# Mariadb
-
-docker stop mariadb
-
-docker start mariadb
-
-Restart Enhance orchd:
+`docker exec litespeed /usr/local/lsws/bin/lswsctrl restart`
 
 
-v11:
+### Mysql
 
-docker restart orchd
+Stop:
+`docker stop mysql`
+Start:
+`docker start mysql`
 
-Reinstalling Default UFW Rules:
+### Mariadb
 
-On each server run this :
+`docker stop mariadb`
 
-apt install --reinstall appcd
+`docker start mariadb`
+
+### Restart Enhance orchd:
+
+`docker restart orchd`
+
+### Reinstalling Default UFW Rules:
+
+On each server run:
+`apt install --reinstall appcd`
 
 Then, on the control panel server:
+`docker restart orchd`
 
-docker restart orchd
+### Listing All Containers and Checking Status:
 
-Listing All Containers and Checking Status:
+`docker ps -a`
 
-docker ps -a
+### Failed or pending cPanel imports
 
-Cancel cPanel imports that failed and are still pending:
+To cancel, run this command:
+`docker exec -it orchd-postgres psql -U enhance`
+Then run this command:
+`update import_migrations set status = 'failed' where status = 'queued';`
 
-Run this command :
+Cancel Hanged Pending Restores, first run:
+`docker exec -it orchd-postgres psql -U enhance` then `update restores set finished_at = now() where finished_at is null;`
 
-docker exec -it orchd-postgres psql -U enhance
+### Clear Unused Docker Images to save space:
 
-Then run this command :
+`docker image prune -a`
 
- update import_migrations set status = 'failed' where status = 'queued';
+### Search in Backups on Enhance Backup Server:
 
-Cancel Hanged Pending Restores :
-
-First run this :
-docker exec -it orchd-postgres psql -U enhance
-
-Then This :
-
-update restores set finished_at = now() where finished_at is null;
-
-Clear Unused Docker Images to save space:
-
-docker image prune -a
-
-This will clear from 1 GB to 5GB or more.
-
-
-Diagnose Enhance Server Disk Usage:
-du --exclude='/var/container_tmp/*' --exclude='/var/lib/docker/*' --exclude='/var/local/enhance/*' --exclude='/proc' --exclude='/sys' -h / 2>/dev/null | awk '$1 ~ /[0-9]G/'
+`grep target_db_name /backups/*/backup-subvolume/home/public_html/wp-config.php`
 
 or
 
-du --max-depth=3 --exclude=/var/lib/docker/overlay2 --exclude=/var/local/enhance/containers --exclude=/proc --exclude=/sys -h /
+`grep account_username /backups/*/backup-subvolume/home/.my.cnf`
 
-And you can also run :
+### Search and Delete Snapshots on Enhance Backup Server:
 
-du --max-depth=2 --exclude=/var/local/enhance/containers /var/local/enhance -h
+Search for Snapshots: `btrfs subvolume list /backups/ | grep 'website_id_here'`
+Delete Snapshots with IDs: `btrfs subvolume delete --subvolid=id_from_list_command /backups/`
 
-To find the accounts with the largest size, use:
+### To clear the Main CP logs
 
-du -sh /var/www/* | sort -rh
-
-To find only the top 10 accounts by size, use:
-
-du -sh /var/www/* | sort -rh | head -n 10
-
-Find leftover .sql backup files :
-
-find /*/*/*/.mysql_backup_enhance -type f -exec du -h {} \; -print
-
-Search in Backups on Enhance Backup Server:
-
-v12+:
-
-grep target_db_name /backups/*/current/home/public_html/wp-config.php
-
-v11:
-
-grep target_db_name /backups/*/backup-subvolume/home/public_html/wp-config.php
-
-or
-
-v12+:
-
-grep account_username /backups/*/current/home/.my.cnf
-
-v11:
-
-grep account_username /backups/*/backup-subvolume/home/.my.cnf
-
-Search and Delete Snapshots on Enhance Backup Server :
-
-# Search for Snapshots :
-
-btrfs subvolume list /backups/ | grep 'website_id_here'
-
-# Delete Snapshots with IDs:
-
-btrfs subvolume delete --subvolid=id_from_list_command /backups/
-
-Empty all syslog files
-
-find /var/log/ -type f -name "syslog*" ! -name "*.gz" -exec truncate -s 0 {} \;
-
-To clear the Main CP logs
-
-v12+:
-
-sudo -u postgres psql orchd
-
-v11:
-
-docker exec -it orchd-postgres psql -U enhance
-
-then
-
-delete from activities;
-
-Force Disable of local MTA :
-
-systemctl stop postfix
-
-systemctl disable postfix
-
-Enhance Appcd CLI Tool :
-
-This CLI tool from Enhance you can use –help to find more info about it :
-
-appcd-cli --help
-
-List & View Main Running Processes:
-
-appcd-cli list-processes
-
-Reset LiteSpeed Webserver configs :
-
-appcd-cli reset-webserver-config
-
-Display Current Installed version :
-
-appcd-cli version
+`docker exec -it orchd-postgres psql -U enhance` then `delete from activities;`
