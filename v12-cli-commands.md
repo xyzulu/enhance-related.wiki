@@ -186,9 +186,12 @@ To clear the Main CP logs
 Force Disable of local MTA :
 `systemctl stop postfix` and then `systemctl disable postfix`
 
+Stop and disable rspamd:
+`systemctl stop rspamd` and then `systemctl disable rspamd`
+
 ### Enhance Appcd CLI Tool :
 
-man/help
+man/help:
 `appcd-cli --help`
 
 List & View Main Running Processes:
