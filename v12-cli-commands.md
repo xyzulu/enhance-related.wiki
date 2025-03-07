@@ -22,83 +22,46 @@ View logs in real-time:
 View logs for the last hour:
 `journalctl -u apache2.service --since "1 hour ago"`
 
-# View the last 100 logs:
+View the last 100 logs:
+`journalctl -u apache2.service -n 100`
 
-journalctl -u apache2.service -n 100
+### Tail LiteSpeed & OpenLiteSpeed Logs:
 
+View logs for lshttpd service:
+`journalctl -u lshttpd.service`
 
-Tail LiteSpeed & OpenLiteSpeed Logs:
+View logs in real-time:
+`journalctl -u lshttpd.service -f`
 
-v11:
+View logs for the last hour:
+`journalctl -u lshttpd.service --since "1 hour ago"`
 
-docker logs -f openlitespeed
-
-docker logs -f litespeed
-
-v12+:
-
-# View logs for lshttpd service:
-
-journalctl -u lshttpd.service
-
-# View logs in real-time:
-
-journalctl -u lshttpd.service -f
-
-# View logs for the last hour:
-
-journalctl -u lshttpd.service --since "1 hour ago"
-
-# View the last 100 logs:
-
-journalctl -u lshttpd.service -n 100
+View the last 100 logs:
+`journalctl -u lshttpd.service -n 100`
 
 
-Tail Litespeed / OLS cPFence WAF logs :
+### Tail Litespeed / OLS WAF logs :
 
-v11:
+`tail -f /usr/local/lsws/logs/security_audit.log`
 
-docker exec litespeed tail -f /usr/local/lsws/logs/security_audit.log
+`tail -f /usr/local/lsws/logs/auditlog-debug.txt`
 
-docker exec litespeed tail -f /usr/local/lsws/logs/auditlog-debug.txt
+### Tail Nginx Logs:
 
-docker exec openlitespeed tail -f /usr/local/lsws/logs/security_audit.log
+View logs for nginx service:
+`journalctl -u nginx.service`
 
-docker exec openlitespeed tail -f /usr/local/lsws/logs/auditlog-debug.txt
+View logs in real-time:
+`journalctl -u nginx.service -f`
 
-v12+:
+View logs for the last hour:
+`journalctl -u nginx.service --since "1 hour ago"`
 
-tail -f /usr/local/lsws/logs/security_audit.log
-
-tail -f /usr/local/lsws/logs/auditlog-debug.txt
-
-
-Tail Nginx Logs:
-
-v11:
-
-docker logs -f nginx
-
-v12+:
-
-# View logs for nginx service:
-
-journalctl -u nginx.service
-
-# View logs in real-time:
-
-journalctl -u nginx.service -f
-
-# View logs for the last hour:
-
-journalctl -u nginx.service --since "1 hour ago"
-
-# View the last 100 logs:
-
-journalctl -u nginx.service -n 100
+View the last 100 logs:
+`journalctl -u nginx.service -n 100`
 
 
-Tail All Web Server Logs for all accounts :
+### Tail All Web Server Logs for all accounts :
 
 tail -f /var/local/enhance/webserver_logs/*.log
 
