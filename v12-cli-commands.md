@@ -128,6 +128,18 @@ On each server run:
 Then, on the control panel server:
 `systemctl restart orchd.service`
 
+### Enabling Apache modules
+* Edit the file: `/etc/apache2/apache2.conf`
+> (Note: Enhance comes with a number of modules available but not enable, see the [list here](https://enhance.com/docs/application-role/apache-configurations.html#apache-modules)
+
+* Under the existing "Load modules" add your required module, ie for mod_buffer mod_session add:
+
+`LoadModule buffer_module modules/mod_buffer.so`
+
+* Then restart Apache with: `systemctl restart apache2.service`
+
+* You can verify a particular modules loaded with grep, ie `apachectl -M | grep buffer`
+
 ### cPanel imports
 Cancel failed cPanel or are still pending:
 `sudo -u postgres psql orchd`
