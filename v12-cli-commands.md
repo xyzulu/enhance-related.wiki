@@ -1,41 +1,32 @@
 ### Enhance ORCHD logs:
 View logs for orchd service:
-`journalctl -u orchd.service`
-
+`journalctl -u orchd.service`  
 View logs in real-time:
-`journalctl -u orchd.service -f`
-
+`journalctl -u orchd.service -f`  
 View logs for the last hour:
-`journalctl -u orchd.service --since "1 hour ago"`
-
+`journalctl -u orchd.service --since "1 hour ago"`  
 View the last 100 logs:
 `journalctl -u orchd.service -n 100`
 
 ### Tail Apache Logs:
 
 View logs for Apache service:
-`journalctl -u apache2.service`
-
+`journalctl -u apache2.service`  
 View logs in real-time:
-`journalctl -u apache2.service -f`
-
+`journalctl -u apache2.service -f`  
 View logs for the last hour:
-`journalctl -u apache2.service --since "1 hour ago"`
-
+`journalctl -u apache2.service --since "1 hour ago"`  
 View the last 100 logs:
 `journalctl -u apache2.service -n 100`
 
 ### Tail LiteSpeed & OpenLiteSpeed Logs:
 
 View logs for lshttpd service:
-`journalctl -u lshttpd.service`
-
+`journalctl -u lshttpd.service`  
 View logs in real-time:
-`journalctl -u lshttpd.service -f`
-
+`journalctl -u lshttpd.service -f`  
 View logs for the last hour:
-`journalctl -u lshttpd.service --since "1 hour ago"`
-
+`journalctl -u lshttpd.service --since "1 hour ago"`  
 View the last 100 logs:
 `journalctl -u lshttpd.service -n 100`
 
@@ -49,14 +40,11 @@ View the last 100 logs:
 ### Tail Nginx Logs:
 
 View logs for nginx service:
-`journalctl -u nginx.service`
-
+`journalctl -u nginx.service`   
 View logs in real-time:
-`journalctl -u nginx.service -f`
-
+`journalctl -u nginx.service -f`  
 View logs for the last hour:
-`journalctl -u nginx.service --since "1 hour ago"`
-
+`journalctl -u nginx.service --since "1 hour ago"`  
 View the last 100 logs:
 `journalctl -u nginx.service -n 100`
 
