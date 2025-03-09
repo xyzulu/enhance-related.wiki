@@ -49,31 +49,25 @@ View the last 100 logs:
 `journalctl -u nginx.service -n 100`
 
 
-### Tail All Web Server Logs for all accounts :
-
-`tail -f /var/local/enhance/webserver_logs/*.log`
-
+Tail All Web Server Logs for all accounts:
+`tail -f /var/local/enhance/webserver_logs/*.log`  
 Tail Web Server Logs for one website:
-`tail -f /var/local/enhance/webserver_logs/{uuid}.log`
+`tail -f /var/local/enhance/webserver_logs/{uuid}.log`  
 ^ Replace {uuid} above with the website ID. You can find this via the UI or via cli
 
-### Tail Mysql Logs:
+### Mysql Logs:
 View logs for mysql service:
-`journalctl -u mysql.service`
-
+`journalctl -u mysql.service`  
 View logs in real-time:
-`journalctl -u mysql.service -f`
-
+`journalctl -u mysql.service -f`  
 View logs for the last hour:
-`journalctl -u mysql.service --since "1 hour ago"`
-
+`journalctl -u mysql.service --since "1 hour ago"`  
 View the last 100 logs:
 `journalctl -u mysql.service -n 100`
 
 ### Tail System Logs or Restart syslog service:
 View the syslog:
-`tail -f /var/log/syslog`
-
+`tail -f /var/log/syslog`  
 Restart the syslog service:
 `systemctl restart syslog.service`
 
@@ -85,21 +79,18 @@ View Most Active IPs in the webserver logs:
 `crontab -e -u username`
 
 ### Restarting Services:
-Apache:
+Apache:  
 start
-`systemctl start apache2.service`
+`systemctl start apache2.service`  
 stop
-`systemctl stop apache2.service`
+`systemctl stop apache2.service`  
 restart
 `systemctl restart apache2.service`
 
-### Litespeed & Openlitespeed Server:
-Start: 
-`/usr/local/lsws/bin/lswsctrl start`
-Stop
-`/usr/local/lsws/bin/lswsctrl stop`
-Restart
-`/usr/local/lsws/bin/lswsctrl restart`
+Litespeed & Openlitespeed Server:  
+start `/usr/local/lsws/bin/lswsctrl start`  
+stop `/usr/local/lsws/bin/lswsctrl stop`  
+restart `/usr/local/lsws/bin/lswsctrl restart`  
 
 Restart Mariadb or Mysql :
 `systemctl restart mysql.service`
@@ -107,12 +98,10 @@ Restart Mariadb or Mysql :
 Restart ORCHD:
 `systemctl restart orchd.service`
 
-
 ### Reinstalling Default UFW Rules:
 
 On each server run:
-`apt install --reinstall appcd`
-
+`apt install --reinstall appcd`  
 Then, on the control panel server:
 `systemctl restart orchd.service`
 
@@ -140,8 +129,7 @@ Cancel Pending Restores:
 `apt update && sudo apt -y upgrade`
 
 ### Enhance cli tools:
-Change Web server Type from the CLI on any server
-
+Change Web server Type from the CLI on any server  
 On the server you wish to change the webserver type, run: `appcd-cli change-webserver apache`
 
 ### Other handy cli tips
@@ -149,7 +137,7 @@ List all Usernames for all accounts on the Enhance Server:
 `cat /etc/passwd | grep /var/www`
 
 ### Import databases via Command Line on Enhance:
-`sudo su - username` (replace username with the correct Linux username and then:
+`sudo su - username` (replace username with the correct Linux username and then:  
 `mysql -u db_username -p database_name < your_backup.sql`
 
 ### Disk usage
@@ -163,29 +151,25 @@ And/or:
 `du --max-depth=2 --exclude=/var/local/enhance/containers /var/local/enhance -h`
 
 Sort by owner/user:
-`du -sh /var/www/* | sort -rh`
-
+`du -sh /var/www/* | sort -rh`  
 To find only the top 10 accounts by size, use:
 `du -sh /var/www/* | sort -rh | head -n 10`
 
 Find leftover .sql backup files :
 `find /*/*/*/.mysql_backup_enhance -type f -exec du -h {} \; -print`
 
-Search in Backups on Enhance Backup Server:
-`grep target_db_name /backups/*/current/home/public_html/wp-config.php`
+Search in Backups on Enhance Backup Server:  
+`grep target_db_name /backups/*/current/home/public_html/wp-config.php`  
 `grep account_username /backups/*/current/home/.my.cnf`
 
 
 ### Clean ups
 Empty all syslog files
-`find /var/log/ -type f -name "syslog*" ! -name "*.gz" -exec truncate -s 0 {} \;`
-
+`find /var/log/ -type f -name "syslog*" ! -name "*.gz" -exec truncate -s 0 {} \;`  
 To clear the Main CP logs
-`sudo -u postgres psql orchd`
-
-Force Disable of local MTA :
-`systemctl stop postfix` and then `systemctl disable postfix`
-
+`sudo -u postgres psql orchd`  
+Force Disable of local MTA:
+`systemctl stop postfix` and then `systemctl disable postfix`  
 Stop and disable rspamd:
 `systemctl stop rspamd` and then `systemctl disable rspamd`
 
@@ -195,10 +179,8 @@ man/help:
 `appcd-cli --help`
 
 List & View Main Running Processes:
-`appcd-cli list-processes`
-
+`appcd-cli list-processes`  
 Reset LiteSpeed Webserver configs:
-`appcd-cli reset-webserver-config`
-
+`appcd-cli reset-webserver-config`  
 Display Current Installed version:
 `appcd-cli version`
