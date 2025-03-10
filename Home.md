@@ -9,4 +9,4 @@ Other tips:
 * [Backup your Enhance backups to another location .. and more](https://gist.github.com/cPFence/aaa774c6112a556c119db54f20d84e75)
 
 Handy tools:
-* [A script that injects useful tools into the Enhance CP under a 'Tools' menu. Uses the Enhance API to show data.](https://github.com/SS88UK/EnhanceCP-Tools)
+* [A script](https://github.com/SS88UK/EnhanceCP-Tools) that injects useful tools into the Enhance CP under a 'Tools' menu. You will need to install it via cli on your Control Server. Forum thread about this script [is here](https://community.enhance.com/d/283-tools-plugin-now-available).
