@@ -109,7 +109,7 @@ Then, on the control panel server:
 * Edit the file: `/etc/apache2/apache2.conf`
 > (Note: Enhance comes with a number of modules available but not enabled, see the [list here](https://enhance.com/docs/application-role/apache-configurations.html#apache-modules)
 
-* Under the existing "Load modules" add your required module, ie for mod_buffer mod_session add:
+* Under the existing "Load modules" add your required module, ie for mod_buffer add:
 
 `LoadModule buffer_module modules/mod_buffer.so`
 
