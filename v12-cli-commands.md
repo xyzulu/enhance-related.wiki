@@ -101,7 +101,7 @@ Restart ORCHD:
 ### Reinstalling Default UFW Rules:
 
 On each server run:
-`apt install --reinstall appcd`  
+`apt install -y ecp-core --reinstall`  
 Then, on the control panel server:
 `systemctl restart orchd.service`
 
