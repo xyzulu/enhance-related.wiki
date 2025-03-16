@@ -7,7 +7,7 @@ A collection of some [Enhance Control Panel](https://enhance.com) tools/tips
 Other tips:
 * [Backup your Enhance control server](https://gist.github.com/xyzulu/e04868d28baea53d7097098aac967098)
 * [Backup your Enhance backups to another location .. and more](https://gist.github.com/cPFence/aaa774c6112a556c119db54f20d84e75)
-* [cPfence](https://cpfence.app) - [tools and tips](https://github.com/xyzulu/enhance-related-commands/wiki/cPfence-tools)
+* [cPFence](https://cpfence.app) - [tools and tips](https://github.com/xyzulu/enhance-related-commands/wiki/cPfence-tools)
 
 Handy tools:
 * [A script](https://github.com/SS88UK/EnhanceCP-Tools) that injects useful tools into the Enhance CP under a 'Tools' menu. You will need to install it via cli on your Control Server. Forum thread about this script [is here](https://community.enhance.com/d/283-tools-plugin-now-available).
