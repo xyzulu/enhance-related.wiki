@@ -1,0 +1,1 @@
+[Backup cPfence to a remote location and then delete the cpfence backup file]()
