@@ -187,6 +187,6 @@ Display Current Installed version:
 
 ### Enhance tools:
 
-After changing the IP address of a server with the backup role (in use) you will need to run:  
+After changing the IP address of a server with the backup role (in use) you will need to run, from your control server:  
 `v12-upgrade update-all-website-backup-locations`  
 (Apparently this will not be needed in a future update, but for now it is)
