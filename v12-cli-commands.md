@@ -173,7 +173,7 @@ Force Disable of local MTA:
 Stop and disable rspamd:
 `systemctl stop rspamd` and then `systemctl disable rspamd`
 
-### Enhance Appcd CLI Tool :
+### Enhance Appcd CLI Tool:
 
 man/help:
 `appcd-cli --help`
@@ -184,3 +184,9 @@ Reset LiteSpeed Webserver configs:
 `appcd-cli reset-webserver-config`  
 Display Current Installed version:
 `appcd-cli version`
+
+### Enhance tools:
+
+After changing the IP address of a server with the backup role (in use) you will need to run:  
+`v12-upgrade update-all-website-backup-locations`  
+(Apparently this will not be needed in a future update, but for now it is)
