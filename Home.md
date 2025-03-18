@@ -7,7 +7,7 @@ A collection of some [Enhance Control Panel](https://enhance.com) tools/tips
 Other tips:
 * [Backup your Enhance control server](https://gist.github.com/xyzulu/e04868d28baea53d7097098aac967098)
 * [Backup your Enhance backups to another location .. and more](https://gist.github.com/cPFence/aaa774c6112a556c119db54f20d84e75)
-* [mysql/mariadb tweaks for v12 to restore Enhance v11 behaviour] and some recommended settings()
+* [mysql/mariadb tweaks for v12 to restore Enhance v11 behaviour]() and some recommended settings
 * [cPFence](https://cpfence.app) - [tools and tips](https://github.com/xyzulu/enhance-related-commands/wiki/cPfence-tools)
 
 Handy tools:
