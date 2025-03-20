@@ -173,6 +173,13 @@ Force Disable of local MTA:
 Stop and disable rspamd:
 `systemctl stop rspamd` and then `systemctl disable rspamd`
 
+### Resource usage
+
+To monitor all websites (sorted by CPU usage by default): `systemd-cgtop -p -n 0 --depth=1 /websites/`  
+To sort by memory usage, add -m: `systemd-cgtop -p -m -n 0 --depth=1 /websites/`  
+To sort by IO load, add -i: `systemd-cgtop -p -i -n 0 --depth=1 /websites/`  
+To monitor a specific website, use its website ID: `systemd-cgtop -p -n 0 /websites/website-id-here`
+
 ### Enhance Appcd CLI Tool:
 
 man/help:
