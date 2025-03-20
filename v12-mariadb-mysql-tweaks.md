@@ -1,4 +1,4 @@
-Before Enhance v12, mysql/mariadb ran in docker with a Restart=Always policy. Now, in v12 this isn't the case and it runs in a more traditional way. You can, if you choose restore the behaviour with the following steps [taken from here](https://community.enhance.com/d/2603-mysql-self-recovery-for-crashesshutdowns):
+Before Enhance v12, mysql/mariadb ran in docker with a Restart=Always policy. Now, in v12 this isn't the case and it runs in a more traditional way. You can, if you choose, restore the behaviour with the following steps [taken from here](https://community.enhance.com/d/2603-mysql-self-recovery-for-crashesshutdowns):
 
 * First open the override file:
 `sudo systemctl edit mysql.service`
