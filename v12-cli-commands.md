@@ -179,7 +179,7 @@ To monitor all websites (sorted by CPU usage by default): `systemd-cgtop -p -n 0
 To sort by memory usage, add -m: `systemd-cgtop -p -m -n 0 --depth=1 /websites/`  
 To sort by IO load, add -i: `systemd-cgtop -p -i -n 0 --depth=1 /websites/`  
 To monitor a specific website, use its website ID: `systemd-cgtop -p -n 0 /websites/website-id-here`  
-To locate more long term resource usage: `systemd-cgtop -p -n 0 --depth=1 system.slice`
+To locate more long term services resource usage: `systemd-cgtop -p -n 0 --depth=1 system.slice`
 
 ### Enhance Appcd CLI Tool:
 
