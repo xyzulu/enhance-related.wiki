@@ -12,4 +12,4 @@ Other tips:
 
 Handy tools:
 * [A script](https://github.com/SS88UK/EnhanceCP-Tools) that injects useful tools into the Enhance CP under a 'Tools' menu. You will need to install it via cli on your Control Server. Forum thread about this script [is here](https://community.enhance.com/d/283-tools-plugin-now-available).
-* A script to [parse a BIND formatted DNS zone and import to your already existing domain on Enhance](https://github.com/xyzulu/enhance-related-commands/blob/main/import_dns_zone.sh)
+* A script to [parse a BIND formatted DNS zone and import to your already existing domain on Enhance](https://github.com/xyzulu/enhance-related-commands/blob/main/import_dns_zone.sh) This script uses the Enhance API.
