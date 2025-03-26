@@ -37,10 +37,10 @@ Copy the .pub key to the authorised_keys file of the other servers
 * Test
 `ansible all -a "hostname"` you will need to be in the folder where the inventory.ini is
 
-* Create your first playbook (in the playbooks folder). This example runs sudo apt update and then sudo apt upgrade. Let's call this aptupgrade.yml
+* Create your first playbook (in the playbooks folder). This example runs sudo apt update, sudo apt upgrade and also sudo apt autoremove. Let's call this aptupgrade.yml
 
 ```---
-- name: Update and upgrade packages on all servers
+- name: Update, upgrade, and autoremove packages on all servers
   hosts: all
   become: yes
 
@@ -60,6 +60,15 @@ Copy the .pub key to the authorised_keys file of the other servers
     - name: Show package upgrade output
       debug:
         var: upgrade_result.stdout_lines
+
+    - name: Autoremove unnecessary packages
+      command: apt-get autoremove -y
+      register: autoremove_result
+
+    - name: Show apt autoremove output
+      debug:
+        var: autoremove_result.stdout_lines
+
 ```
 * Run this with `ansible-playbook playbooks/aptupgrade.yml`
 
