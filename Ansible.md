@@ -40,17 +40,12 @@ Copy the .pub key to the authorised_keys file of the other servers
 * Create your first playbook (in the playbooks folder). This example runs sudo apt update, sudo apt upgrade and also sudo apt autoremove. Let's call this aptupgrade.yml
 
 ```---
-- name: Update, upgrade, and autoremove packages on all servers
+- name: Upgrade and autoremove packages on all servers
   hosts: all
   become: yes
 
   tasks:
-    - name: Update apt cache
-      apt:
-        update_cache: yes
-        cache_valid_time: 3600
-
-    - name: Upgrade all packages
+    - name: Upgrade all packages (with cache update)
       apt:
         upgrade: dist
         update_cache: yes
@@ -68,6 +63,7 @@ Copy the .pub key to the authorised_keys file of the other servers
     - name: Show apt autoremove output
       debug:
         var: autoremove_result.stdout_lines
+
 
 ```
 * Run this with `ansible-playbook playbooks/aptupgrade.yml`
