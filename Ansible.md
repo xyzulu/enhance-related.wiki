@@ -2,7 +2,8 @@
 
 These steps help to setup Ansible using a sudo user (not root). Read more about [Ansible here](https://docs.ansible.com/ansible/latest/getting_started/introduction.html)
 
-* Install ansible on your control server (this doesn't have to be your Enhance control server) `apt install ansible`
+* Install ansible on your control server (this doesn't have to be your Enhance control server). In most cases you only need to install Ansible on one server:    
+ `apt install ansible`
 * Setup a simple folder structure (perhaps in /home/user/ansible
 
 ```ansible/  
