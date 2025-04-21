@@ -69,3 +69,8 @@ Copy the .pub key to the authorised_keys file of the other servers
 * Run this with `ansible-playbook playbooks/aptupgrade.yml`
 
 * Ansible can do so much more. For example, you can run a local script on all remote objects. You can run a single command (without a playbook) across multiple servers. You can push a script to all servers and then add that to the crontab... and much more.
+
+* Tips:   
+Something like: `ansible '!server1:!server2' -a "hostname"` allows you to exclude one or more hosts
+`ansible all -a "hostname" --limit server1` run on just one host  
+These same ways can be applied to playbooks as well, ie `ansible-playbook playbooks/aptupgrade.yml --limit server1` or `ansible-playbook playbooks/aptupgrade.yml limit '!server1:!server2'`
