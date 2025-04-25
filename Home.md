@@ -9,6 +9,7 @@ Other tips:
 * [Backup your Enhance backups to another location .. and more](https://gist.github.com/cPFence/aaa774c6112a556c119db54f20d84e75)
 * [mysql/mariadb tweaks for v12 to restore Enhance v11 behaviour](https://github.com/xyzulu/enhance-related-commands/wiki/v12-mariadb-mysql-tweaks) and some recommended settings
 * [cPFence](https://cpfence.app) - [tools and tips](https://github.com/xyzulu/enhance-related-commands/wiki/cPfence-tools)
+* [Update ioncube loaders](https://gist.github.com/xyzulu/d4a3fd071406310d0400ad8752033ac5)
 
 Handy tools:
 * [A script](https://github.com/SS88UK/EnhanceCP-Tools) that injects useful tools into the Enhance CP under a 'Tools' menu. You will need to install it via cli on your Control Server. Forum thread about this script [is here](https://community.enhance.com/d/283-tools-plugin-now-available).
