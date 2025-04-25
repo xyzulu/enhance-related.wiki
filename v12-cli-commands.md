@@ -128,14 +128,6 @@ Cancel Pending Restores:
 ### Ubuntu Updates
 `apt update && sudo apt -y upgrade`
 
-### Enhance cli tools:
-Change Web server Type from the CLI on any server  
-On the server you wish to change the webserver type, run: `appcd-cli change-webserver apache`
-
-### Other handy cli tips
-List all Usernames for all accounts on the Enhance Server: 
-`cat /etc/passwd | grep /var/www`
-
 ### Import databases via Command Line on Enhance:
 `sudo su - username` (replace username with the correct Linux username and then:  
 `mysql -u db_username -p database_name < your_backup.sql`
@@ -191,10 +183,16 @@ List & View Main Running Processes:
 Reset LiteSpeed Webserver configs:
 `appcd-cli reset-webserver-config`  
 Display Current Installed version:
-`appcd-cli version`
+`appcd-cli version`  
 
-### Enhance tools:
+Change Web server Type from the CLI on any server:  
+On the server you wish to change the webserver type, run: `appcd-cli change-webserver apache`
 
+### Other Enhance tips:  
 After changing the IP address of a server with the backup role (in use) you will need to run, from your control server:  
 `v12-upgrade update-all-website-backup-locations`  
 (Apparently this will not be needed in a future update, but for now it is)
+
+### Other handy cli tips
+List all Usernames for all accounts on the Enhance Server: 
+`cat /etc/passwd | grep /var/www`
