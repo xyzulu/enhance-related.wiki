@@ -148,7 +148,7 @@ To find only the top 10 accounts by size, use:
 `du -sh /var/www/* | sort -rh | head -n 10`
 
 Find leftover .sql backup files :
-`find /*/*/*/.mysql_backup_enhance -type f -exec du -h {} \; -print`
+`find /var/www/*/.mysql_backup_enhance -type f -exec du -h {} \; -print`
 
 Search in Backups on Enhance Backup Server:  
 `grep target_db_name /backups/*/current/home/public_html/wp-config.php`  
