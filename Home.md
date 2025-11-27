@@ -11,6 +11,7 @@ Other tips:
 * [cPFence](https://cpfence.app) - [tools and tips](https://github.com/xyzulu/enhance-related-commands/wiki/cPfence-tools)
 * [Update ioncube loaders](https://gist.github.com/xyzulu/d4a3fd071406310d0400ad8752033ac5)
 * [Recreate Enhance backup server user home folders](https://gist.github.com/xyzulu/da152bdb963bf6ba9e0481406dc50417) - if you have replaced the disk/mountpoint and need to restore the home folders so backups can begin to flow again.
+* [Change Enhance panel session timeout](https://github.com/xyzulu/enhance-related/wiki/Enhance-panel-session-timeout)
 
 Handy tools:
 * [A script](https://github.com/SS88UK/EnhanceCP-Tools) that injects useful tools into the Enhance CP under a 'Tools' menu. You will need to install it via cli on your Control Server. Forum thread about this script [is here](https://community.enhance.com/d/283-tools-plugin-now-available).
