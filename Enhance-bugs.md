@@ -1,4 +1,4 @@
 ### Just a few bugs/quirks I’ve picked up with Enhance
 * If you add NS records to a DNS zone on Enhance that is connected to Cloudflare, the NS records are not pushed to the Cloudflare zone. No error is shown and the NS records still show in Enhance. **Support confirmed** that no NS records are synced to Cloudflare.
-* If syncing DNS with Cloudflare, TXT records are pushed without being enclosed in quotes “ “. Enhance DNS manager doesn’t show quotes, but TXT records added via this method are actually enclosed in quotes, but the user does not know this.
+* FIXED ~~If syncing DNS with Cloudflare, TXT records are pushed without being enclosed in quotes “ “. Enhance DNS manager doesn’t show quotes, but TXT records added via this method are actually enclosed in quotes, but the user does not know this.~~
 * When using a user account The PHP containers use 8.8.8.8 (Google) and 1.1.1.1 (Cloudflare) instead of the global /etc/resolv.conf since systemd-resolved is not accessible from within the website container.
